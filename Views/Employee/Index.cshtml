@@ -1,0 +1,202 @@
+﻿
+@*     For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860 *@
+
+@* @{ *@
+@* } *@
+@* @model IEnumerable<EmployeeApp.Models.Employee> *@
+
+@* <h2>Employee List</h2> *@
+@* <a asp-action="Create" class="btn btn-primary ">Add New Employee</a> *@
+@* <table class="table table-bordered"> *@
+@*     <tr> *@
+@*         <th>Name</th> *@
+@*         <th>Title</th> *@
+@*         <th>Phone</th> *@
+@*         <th>Email</th> *@
+@*         <th>Department</th> *@
+@*         <th>Country</th> *@
+@*         <th>State</th> *@
+@*         <th>Action</th> *@
+@*     </tr> *@
+@*     @foreach (var emp in Model) *@
+@*     { *@
+@*         <tr> *@
+@*             <td>@emp.EmployeeName</td> *@
+@*             <td>@emp.Title</td> *@
+@*             <td>@emp.Phone</td> *@
+@*             <td>@emp.Email</td> *@
+@*             <td>@emp.EmployeeDepartment?.DepartmentName</td> *@
+@*             <td>@emp.Country?.CountryName</td> *@
+@*             <td>@emp.State?.StateName</td> *@
+@*             <td> *@
+@*                 <a asp-action="Edit" asp-route-id="@emp.Id" class="btn btn-sm btn-warning">Edit</a> *@
+@*             </td> *@
+@*         </tr> *@
+@*     } *@
+@* </table> *@
+
+
+
+
+@* @model IEnumerable<EmployeeApp.Models.Employee> *@
+
+@* <div class="container mt-4"> *@
+@*     <h4 style="color:purple; font-weight:bold; margin-bottom:20px;">Employee List :</h4> *@
+
+@*     <a asp-action="Create" class="btn" *@
+@*        style="background-color:purple; color:white; padding:6px 20px; border-radius:6px; font-weight:bold; margin-bottom:15px;"> *@
+@*         Add New Employee *@
+@*     </a> *@
+
+@*     <table class="table table-bordered text-center" style="border:1px solid black; width:100%; font-size:14px;"> *@
+@*         <thead style="background-color:#f9f9f9;"> *@
+@*             <tr> *@
+@*                 <th style="width:50px;">S.No.</th> *@
+@*                 <th>Employee Name</th> *@
+@*                 <th>Title</th> *@
+@*                 <th>Phone</th> *@
+@*                 <th>Email</th> *@
+@*                 <th>Salary</th> *@
+@*                 <th>Age</th> *@
+@*                 <th>Gender</th> *@
+@*                 <th>Employee Type</th> *@
+@*                 <th>Employee Department</th> *@
+@*                 <th>Country</th> *@
+@*                 <th>State</th> *@
+@*                 <th style="width:120px;">Action</th> *@
+@*             </tr> *@
+@*         </thead> *@
+@*         <tbody> *@
+@*             @{ *@
+@*                 int sno = 1; *@
+@*             } *@
+@*             @foreach (var emp in Model) *@
+@*             { *@
+@*                 <tr> *@
+@*                     <td>@sno</td> *@
+@*                     <td>@emp.EmployeeName</td> *@
+@*                     <td>@emp.Title</td> *@
+@*                     <td>@emp.Phone</td> *@
+@*                     <td>@emp.Email</td> *@
+@*                     <td>@string.Format("{0:N0}", emp.Salary)</td> *@
+@*                     <td>@emp.Age</td> *@
+@*                     <td>@emp.Gender</td> *@
+@*                     <td>@emp.EmployeeType</td> *@
+@*                     <td>@emp.EmployeeDepartment?.DepartmentName</td> *@
+@*                     <td>@emp.Country?.CountryName</td> *@
+@*                     <td>@emp.State?.StateName</td> *@
+@*                     <td> *@
+@*                         <a asp-action="Edit" asp-route-id="@emp.Id" *@
+@*                            class="btn btn-sm btn-warning">Edit</a> *@
+@*                         <a asp-action="Delete" asp-route-id="@emp.Id" *@
+@*                            class="btn btn-sm btn-danger">Delete</a> *@
+@*                     </td> *@
+@*                 </tr> *@
+@*                 sno++; *@
+@*             } *@
+@*         </tbody> *@
+@*     </table> *@
+@* </div> *@
+
+
+
+
+@model IEnumerable<EmployeeApp.Models.Employee>
+
+<div class="container mt-4">
+    <h4 style="color:purple; font-weight:bold; margin-bottom:20px;">Employee List :</h4>
+
+    <a asp-action="Create" class="btn"
+       style="background-color:purple; color:white; padding:6px 20px; border-radius:6px; font-weight:bold; margin-bottom:15px;">
+        Add New Employee
+    </a>
+
+    <table class="table table-bordered text-center" style="border:1px solid black; width:100%; font-size:14px;">
+        <thead style="background-color:#f9f9f9;">
+            <tr>
+                <th style="width:50px;">S.No.</th>
+                <th>Employee Name</th>
+                <th>Title</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Salary</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Employee Type</th>
+                <th>Employee Department</th>
+                <th>Country</th>
+                <th>State</th>
+                <th style="width:80px;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int sno = 1;
+            }
+            @foreach (var emp in Model)
+            {
+                <tr>
+                    <td>@sno</td>
+                    <td>@emp.EmployeeName</td>
+                    <td>@emp.Title</td>
+                    <td>@emp.Phone</td>
+                    <td>@emp.Email</td>
+                    <td>@string.Format("{0:N0}", emp.Salary)</td>
+                    <td>@emp.Age</td>
+                    <td>@emp.Gender</td>
+                    <td>@emp.EmployeeType</td>
+                    <td>@emp.EmployeeDepartment?.DepartmentName</td>
+             
+             
+                    <td>@emp.Country?.CountryName</td>
+                    <td>@emp.State?.StateName</td>
+                    @* <td> *@
+                    @*     <a asp-action="edit" asp-route-id="@emp.Id" *@
+                    @*        class="btn btn-sm btn-warning">edit</a>  *@
+                    @*          <a asp-action="delete" asp-route-id="@emp.Id"  *@
+                    @*        class="btn btn-sm btn-danger"  *@
+                    @*         onclick="return confirm('are you sure?');">  *@
+                    @*          delete *@
+                    @*      </a> *@
+                    @* </td> *@
+
+                    <td> 
+                        <a asp-action="edit" asp-route-id="@emp.Id"
+                           title="edit" style="color:orange; font-size:18px; me-2; text-decoration:none;"> 
+                           ✏️ 
+                        </a>
+                       <a asp-action="delete" asp-route-id="@emp.Id"
+                            onclick="return confirm('are you sure you want to delete this employee?');"
+                            title="delete" style="color:red; font-size:18px; text-decoration:none;"> 
+                             🗑️ 
+                         </a> 
+                     </td> 
+
+                    @* <td> *@
+                    @*     <!-- Edit button --> *@
+                    @*     <a asp-action="edit" asp-route-id="@emp.Id" class="btn btn-sm btn-warning" title="Edit"> *@
+                    @*         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16"> *@
+                    @*             <path d="M12.146.854a.5.5 0 0 1 .708 0l2.292 2.292a.5.5 0 0 1 0 .708l-9.793 9.793-3.5.5a.5.5 0 0 1-.574-.574l.5-3.5L12.146.854zM11.207 2 2 11.207V13h1.793L14 3.793 11.207 2z" /> *@
+                    @*         </svg> *@
+                    @*     </a> *@
+
+                    @*     <!-- Delete button --> *@
+                    @*     <a asp-action="delete" asp-route-id="@emp.Id" class="btn btn-sm btn-danger" *@
+                    @*        onclick="return confirm('Are you sure?');" title="Delete"> *@
+                    @*         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16"> *@
+                    @*             <path d="M5.5 5.5A.5.5 0 0 1 6 5h4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0V6H6v6.5a.5.5 0 0 1-1 0v-7z" /> *@
+                    @*             <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 1 1 0-2h3.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3a.5.5 0 0 0-.5.5v.5h12v-.5a.5.5 0 0 0-.5-.5h-11z" /> *@
+                    @*         </svg> *@
+                    @*     </a> *@
+                    @* </td> *@
+                    
+
+
+                    
+                </tr>
+                sno++;
+            }
+        </tbody>
+    </table>
+</div>
+

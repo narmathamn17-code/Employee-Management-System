@@ -1,0 +1,79 @@
+﻿@* @model IEnumerable<EmployeeApp.Models.Employee> *@
+
+@* <form asp-action="DeleteSelected" method="post"> *@
+@*     <div class="container mt-4"> *@
+@*         <h4 style="color:purple; font-weight:bold; margin-bottom:20px;">Employee List :</h4> *@
+
+@*         <a asp-action="Create" class="btn" *@
+@*            style="background-color:purple; color:white; padding:6px 20px; border-radius:6px; font-weight:bold; margin-bottom:15px;"> *@
+@*             Add New Employee *@
+@*         </a> *@
+
+@*         <button type="submit" class="btn btn-danger" *@
+@*                 style="margin-left:10px;" *@
+@*                 onclick="return confirm('Delete selected employees?');"> *@
+@*             Delete Selected *@
+@*         </button> *@
+
+@*         <table class="table table-bordered text-center" style="border:1px solid black; width:100%; font-size:14px;"> *@
+@*             <thead style="background-color:#f9f9f9;"> *@
+@*                 <tr> *@
+@*                     <th><input type="checkbox" id="selectAll" /></th> *@
+@*                     <th>S.No.</th> *@
+@*                     <th>Employee Name</th> *@
+@*                     <th>Title</th> *@
+@*                     <th>Phone</th> *@
+@*                     <th>Email</th> *@
+@*                     <th>Salary</th> *@
+@*                     <th>Age</th> *@
+@*                     <th>Gender</th> *@
+@*                     <th>Employee Type</th> *@
+@*                     <th>Department</th> *@
+@*                     <th>Country</th> *@
+@*                     <th>State</th> *@
+@*                     <th>Action</th> *@
+@*                 </tr> *@
+@*             </thead> *@
+@*             <tbody> *@
+@*                 @{ *@
+@*                     int sno = 1; *@
+@*                 } *@
+@*                 @foreach (var emp in Model) *@
+@*                 { *@
+@*                     <tr> *@
+@*                         <td> *@
+@*                             <input type="checkbox" name="selectedIds" value="@emp.Id" class="selectItem" /> *@
+@*                         </td> *@
+@*                         <td>@sno</td> *@
+@*                         <td>@emp.EmployeeName</td> *@
+@*                         <td>@emp.Title</td> *@
+@*                         <td>@emp.Phone</td> *@
+@*                         <td>@emp.Email</td> *@
+@*                         <td>@emp.Salary</td> *@
+@*                         <td>@emp.Age</td> *@
+@*                         <td>@emp.Gender</td> *@
+@*                         <td>@emp.EmployeeType</td> *@
+@*                         <td>@emp.EmployeeDepartment?.DepartmentName</td> *@
+@*                         <td>@emp.Country?.CountryName</td> *@
+@*                         <td>@emp.State?.StateName</td> *@
+
+@*                         <td> *@
+@*                             <a asp-action="Edit" asp-route-id="@emp.Id" class="btn btn-sm btn-warning">Edit</a> *@
+@*                             <a asp-action="Delete" asp-route-id="@emp.Id" class="btn btn-sm btn-danger" *@
+@*                                onclick="return confirm('Delete this employee?');">Delete</a> *@
+@*                         </td> *@
+@*                     </tr> *@
+@*                     sno++; *@
+@*                 } *@
+@*             </tbody> *@
+@*         </table> *@
+@*     </div> *@
+@* </form> *@
+
+@* <script> *@
+@*     // Select All Checkbox *@
+@*     document.getElementById("selectAll").addEventListener("change", function () { *@
+@*         const checkboxes = document.querySelectorAll(".selectItem"); *@
+@*         checkboxes.forEach(cb => cb.checked = this.checked); *@
+@*     }); *@
+@* </script> *@
